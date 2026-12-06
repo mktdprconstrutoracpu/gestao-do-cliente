@@ -1220,7 +1220,8 @@
     var t = $('atuTitulo');
     if (!t.value.trim() || t.value === tituloAutomatico) { tituloAutomatico = mesNome(this.value); t.value = tituloAutomatico; }
   });
-  function urlDaFoto(caminho) { var r = sb.storage.from('obras').getPublicUrl(caminho); return r && r.data && r.data.publicUrl ? r.data.publicUrl : ''; }
+  // (06/12/2026) foto guardada por ENDERECO completo (imagens ilustrativas no site da Central) passa direto
+  function urlDaFoto(caminho) { if (/^https:\/\//.test(caminho || '')) return caminho; var r = sb.storage.from('obras').getPublicUrl(caminho); return r && r.data && r.data.publicUrl ? r.data.publicUrl : ''; }
   function podeEditarAtualizacao(a) { return !a || (a.enviado_por === estado.perfil.user_id && (a.situacao === 'aguardando' || a.situacao === 'ajuste')); }
   function opcoesEmpreendimentosAtivos(select, valor) {
     var lista = estado.empreendimentos.filter(function (e) { return e.ativo || e.id === valor; });
